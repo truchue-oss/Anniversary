@@ -34,7 +34,7 @@ h2{font-size:clamp(38px,6vw,54px);font-weight:500;text-align:center;margin:15px 
 .photo{background:white;padding:12px 12px 42px;box-shadow:0 9px 24px #66504a20;transform:rotate(-1deg);max-width:410px;margin:auto;width:100%}
 .moment:nth-child(2) .photo{transform:rotate(1.2deg)}.moment:nth-child(3) .photo{transform:rotate(-.5deg)}
 .photo-slot{height:240px;background:linear-gradient(135deg,#f5e5e5,#e7c9ca);display:flex;align-items:center;justify-content:center;text-align:center;color:#8a6b63;padding:20px;font-size:12px}
-.photo-slot span{max-width:220px;line-height:1.8}.photo img{width:100%;height:240px;object-fit:cover;display:block}
+.photo-slot span{max-width:220px;line-height:1.8}.photo img{width:100%;height:auto;max-height:480px;object-fit:contain;display:block;background:#fffaf7}
 .photo-caption{text-align:center;margin-top:12px;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:18px}
 .letter{background:var(--pink-light)}
 .letter-card{max-width:700px;margin:auto;padding:clamp(28px,6vw,60px);background:#fffaf7;border:1px solid #ead4d1;box-shadow:0 16px 45px #66504a12}
@@ -45,11 +45,12 @@ h2{font-size:clamp(38px,6vw,54px);font-weight:500;text-align:center;margin:15px 
 .end{min-height:75vh;background:linear-gradient(145deg,#e8c9cc,#f4e3e2);text-align:center}
 .end h2{margin-bottom:18px}.end p{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:24px}.signature{font-size:32px;margin-top:38px}
 footer{text-align:center;padding:18px;font-size:9px;letter-spacing:.12em;color:#9c7d76}
-@media(max-width:560px){section{padding:75px 18px}.moment{grid-template-columns:78px 1fr;gap:16px}.year{font-size:30px;padding-right:17px}.photo-slot,.photo img{height:190px}.photo{padding:9px 9px 34px}.photo-caption{font-size:16px}.letter-card p{font-size:14px}.details-card{padding:28px 20px}}
+@media(max-width:560px){section{padding:75px 18px}.moment{grid-template-columns:78px 1fr;gap:16px}.year{font-size:30px;padding-right:17px}.photo-slot{height:190px}.photo img{height:auto;max-height:360px}.photo{padding:9px 9px 34px}.photo-caption{font-size:16px}.letter-card p{font-size:14px}.details-card{padding:28px 20px}}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:none}
 </style>
 </head>
 <body>
+<audio id="bgMusic" loop preload="none" src="music/clavier-music-pachelbelx27s-canon-canon-in-d-307319.mp3"></audio>
 <button class="music" id="musicBtn" type="button" aria-pressed="false">♫ Bật nhạc</button>
 <section class="cover" id="top">
   <div class="cover-inner reveal visible">
@@ -58,16 +59,16 @@ footer{text-align:center;padding:18px;font-size:9px;letter-spacing:.12em;color:#
     <div class="subtitle">A little celebration of us</div>
     <div class="names">ANH <span style="color:#a87578">♥</span> EM</div>
     <p class="date">14 · 12 · 2026</p>
-    <button class="open" type="button" onclick="document.querySelector('#journey').scrollIntoView({behavior:'smooth'})">OPEN THE INVITATION</button>
+    <button class="open" type="button" id="openInvitation">OPEN THE INVITATION</button>
   </div>
   <div class="scroll">Scroll to discover ↓</div>
 </section>
 <section id="journey"><div class="wrap">
   <div class="section-label">Our little timeline</div><h2>Memories of Us</h2>
   <div class="timeline">
-    <div class="moment reveal"><div class="year">2024</div><div class="photo"><div class="photo-slot"><span>Ảnh năm 2024<br>Thay bằng ảnh của hai bạn</span></div><div class="photo-caption">A beautiful beginning</div></div></div>
-    <div class="moment reveal"><div class="year">2025</div><div class="photo"><div class="photo-slot"><span>Ảnh năm 2025<br>Thay bằng ảnh của hai bạn</span></div><div class="photo-caption">Growing together</div></div></div>
-    <div class="moment reveal"><div class="year">2026</div><div class="photo"><div class="photo-slot"><span>Ảnh năm 2026<br>Thay bằng ảnh của hai bạn</span></div><div class="photo-caption">More memories to keep</div></div></div>
+    <div class="moment reveal"><div class="year">2024</div><div class="photo"><img src="image/2024.jpg" alt="Kỷ niệm của chúng mình năm 2024" loading="lazy"><div class="photo-caption">A beautiful beginning</div></div></div>
+    <div class="moment reveal"><div class="year">2025</div><div class="photo"><img src="image/2025.jpg" alt="Kỷ niệm của chúng mình năm 2025" loading="lazy"><div class="photo-caption">Growing together</div></div></div>
+    <div class="moment reveal"><div class="year">2026</div><div class="photo"><img src="image/2026.jpg" alt="Kỷ niệm của chúng mình năm 2026" loading="lazy"><div class="photo-caption">More memories to keep</div></div></div>
   </div>
 </div></section>
 <section class="letter" id="letter"><div class="letter-card reveal">
@@ -91,32 +92,22 @@ footer{text-align:center;padding:18px;font-size:9px;letter-spacing:.12em;color:#
 <script>
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
-let audioContext=null, master=null, musicOn=false, loopTimer=null, chordIndex=0;
-const chords=[[261.63,329.63,392.00],[220.00,261.63,329.63],[174.61,220.00,261.63],[196.00,246.94,293.66]];
-function playTone(freq,start,duration,volume){
- const osc=audioContext.createOscillator(), gain=audioContext.createGain();
- osc.type='sine'; osc.frequency.setValueAtTime(freq,start);
- gain.gain.setValueAtTime(0.0001,start);
- gain.gain.exponentialRampToValueAtTime(volume,start+0.08);
- gain.gain.exponentialRampToValueAtTime(0.0001,start+duration);
- osc.connect(gain); gain.connect(master); osc.start(start); osc.stop(start+duration+0.05);
+const audio = document.getElementById('bgMusic');
+const button = document.getElementById('musicBtn');
+function syncMusic(){
+ const playing = !audio.paused;
+ button.textContent = playing ? '♫ Tắt nhạc' : '♫ Bật nhạc';
+ button.setAttribute('aria-pressed', String(playing));
 }
-function musicLoop(){
- if(!musicOn)return;
- const t=audioContext.currentTime, chord=chords[chordIndex%chords.length];
- chord.forEach((f,i)=>playTone(f,t+i*.16,2.4,.13));
- playTone(chord[0]*2,t+.42,1.5,.055);
- chordIndex++; loopTimer=setTimeout(musicLoop,2600);
+async function startMusic(){
+ try { await audio.play(); } catch(error) { console.error(error); button.textContent='♫ Thử bật nhạc'; }
 }
-document.getElementById('musicBtn').addEventListener('click',async()=>{
- const button=document.getElementById('musicBtn');
- try{
-  if(!audioContext){audioContext=new(window.AudioContext||window.webkitAudioContext)();master=audioContext.createGain();master.gain.value=.7;master.connect(audioContext.destination);}
-  if(audioContext.state==='suspended')await audioContext.resume();
-  musicOn=!musicOn;
-  if(musicOn){button.textContent='♫ Tắt nhạc';button.setAttribute('aria-pressed','true');musicLoop();}
-  else{clearTimeout(loopTimer);master.gain.cancelScheduledValues(audioContext.currentTime);master.gain.setTargetAtTime(0,audioContext.currentTime,.05);setTimeout(()=>{if(!musicOn)master.gain.value=.7},250);button.textContent='♫ Bật nhạc';button.setAttribute('aria-pressed','false');}
- }catch(error){button.textContent='Không phát được nhạc';console.error(error);}
+audio.addEventListener('play',syncMusic);
+audio.addEventListener('pause',syncMusic);
+button.addEventListener('click',()=>{if(audio.paused)startMusic();else audio.pause();});
+document.getElementById('openInvitation').addEventListener('click',()=>{
+ if(audio.paused)startMusic();
+ document.querySelector('#journey').scrollIntoView({behavior:'smooth'});
 });
 </script>
 </body></html>
