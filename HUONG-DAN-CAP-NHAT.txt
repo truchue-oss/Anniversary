@@ -1,0 +1,22 @@
+BẢN CẬP NHẬT THIỆP — SỬA FONT, NHẠC VÀ GIỜ HẸN
+
+Trong bản này:
+- Font tiêu đề: Cormorant Garamond; font nội dung: Be Vietnam Pro (có hỗ trợ tiếng Việt). Cần kết nối Internet để tải Google Fonts; nếu không, trình duyệt dùng font dự phòng.
+- Nhạc nền ambient nguyên bản được tạo ngay trong trình duyệt. Người xem cần bấm nút “Bật nhạc” để phát; đây là yêu cầu của trình duyệt, không tự phát khi mở trang.
+- Đã thêm giờ hẹn 19:00.
+
+CẬP NHẬT TRÊN GITHUB:
+1. Giải nén ZIP này.
+2. Mở repository Anniversary > Add file > Upload files.
+3. Chọn file index.html mới trong thư mục đã giải nén và tải lên. Nếu GitHub báo file cùng tên, xác nhận thay thế/cập nhật.
+4. Nhấn Commit changes.
+5. Chờ khoảng 1–3 phút, sau đó tải lại website (Ctrl+F5).
+
+Nếu giao diện upload không cho ghi đè:
+- Mở index.html đang có trên GitHub.
+- Nhấn biểu tượng bút chì (Edit this file).
+- Mở index.html mới trên máy bằng Notepad, Ctrl+A rồi Ctrl+C.
+- Quay lại GitHub, Ctrl+A trong vùng code, Ctrl+V.
+- Nhấn Commit changes.
+
+Link website dự kiến: https://truchue-oss.github.io/Anniversary/
