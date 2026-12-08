@@ -1,0 +1,27 @@
+THIỆP KỶ NIỆM — HƯỚNG DẪN ĐĂNG GITHUB PAGES
+
+1) Giải nén file ZIP.
+2) Trong repository Anniversary trên GitHub, chọn Add file > Upload files.
+3) Kéo thả file index.html vào vùng upload.
+4) Kéo thả ảnh của hai bạn (nếu đã có) vào cùng thư mục hoặc thư mục assets.
+5) Nhấn Commit changes.
+
+THAY ẢNH SAU:
+- Mở index.html bằng trình soạn thảo văn bản.
+- Tìm từng khối <div class="photo-slot">...</div>.
+- Thay khối đó bằng: <img src="assets/ten-anh.jpg" alt="Kỷ niệm năm 2024">
+- Đặt ảnh tương ứng vào thư mục assets và dùng đúng tên file.
+- Lặp lại cho ảnh 2025 và 2026.
+- Lưu file rồi upload lại index.html và ảnh lên GitHub (Commit changes).
+
+BẬT WEBSITE:
+- Repository > Settings > Pages
+- Source: Deploy from a branch
+- Branch: main ; Folder: / (root) ; Save
+- Đợi GitHub hoàn tất triển khai. Link thường có dạng:
+  https://truchue-oss.github.io/Anniversary/
+
+LƯU Ý:
+- Giờ hẹn hiện là [BỔ SUNG GIỜ HẸN], hãy thay trong index.html khi chốt.
+- Nhạc nền là giai điệu ambient nguyên bản được tạo trong trình duyệt; người xem cần bấm "Bật nhạc".
+- Repository Public nghĩa là mã nguồn và ảnh được tải lên có thể được xem công khai.
